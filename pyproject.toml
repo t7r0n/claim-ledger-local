@@ -1,0 +1,33 @@
+[project]
+name = "claim-ledger-local"
+version = "0.1.0"
+description = "Offline typed claim memory ledger for cross-agent handoffs."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb>=1.4.2",
+    "jinja2>=3.1.6",
+    "pydantic>=2.12.0",
+    "rich>=14.2.0",
+    "typer>=0.20.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0.0",
+    "ruff>=0.14.0",
+]
+
+[project.scripts]
+claim-ledger = "claim_ledger_local.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.9.0,<0.10.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

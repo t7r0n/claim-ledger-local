@@ -1,0 +1,12 @@
+.venv/
+.pytest_cache/
+.ruff_cache/
+.chrome-qa/
+__pycache__/
+*.pyc
+*.egg-info/
+data/
+outputs/
+runs/
+.claim-ledger.lock
+.DS_Store
