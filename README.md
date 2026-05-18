@@ -4,7 +4,18 @@ Offline typed-claim memory ledger for cross-agent handoffs.
 
 The project demonstrates a shared working-memory plane where agents store compact, attributable claims instead of raw transcripts. Recall uses structured filters, lexical overlap, vector-like hashing, reciprocal-rank fusion, confidence weighting, visibility ACLs, and append-only supersession.
 
-## Quickstart
+## Engineering read
+
+Offline typed claim memory ledger for cross-agent handoffs.
+
+## What is measured
+
+- Models the `claim-ledger-local` workflow with deterministic fixtures and seeded failure cases.
+- Turns the core claim in `Claim Ledger Local` into explicit gates that can fail a local run.
+- Stores enough `Claim Ledger Local` evidence for a reviewer to inspect the decision path.
+- Keeps `claim-ledger-local` offline, reproducible, and independent of hosted services.
+
+## One-pass run
 
 ```bash
 uv sync --extra dev
@@ -15,8 +26,6 @@ uv run claim-ledger run-suite
 uv run claim-ledger verify
 ```
 
-## Commands
-
 ```bash
 uv run claim-ledger inspect --subject vendor:stripe
 uv run claim-ledger handoff --vendor vendor:stripe
@@ -26,13 +35,14 @@ uv run claim-ledger benchmark --iterations 100
 uv run claim-ledger export-demo-pack
 ```
 
-The JSONL tool loop supports local agent integration:
+## Evidence packet
 
-```bash
-printf '{"tool":"ledger.recall","arguments":{"agent":"review","tenant":"tenant-a","query":"stripe prepayment","subject":"vendor:stripe"}}\n' | uv run claim-ledger tool-loop
-```
+- `outputs/summary.json` for headline metrics and gate status
+- `outputs/reports.json` for per-case results
+- `outputs/dashboard.html` for visual inspection
+- `outputs/demo-pack.zip` or `outputs/demo_pack/` for portable review
 
-## Validation
+## Checks
 
 ```bash
 uv run ruff check .
@@ -40,4 +50,6 @@ uv run pytest -q
 uv run claim-ledger verify
 ```
 
-All data is synthetic and local. Generated data, runtime stores, outputs, caches, and the virtual environment are ignored by git.
+## No-secrets boundary
+
+`Claim Ledger Local` is built for local reproduction: deterministic inputs enter the run, deterministic evidence comes out, and private data stays outside the repo.
